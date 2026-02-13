@@ -448,7 +448,7 @@ const UV_PropertyDetail: React.FC = () => {
         await addFavorite(property_id);
         showToast('Property saved to favorites', 'success');
       }
-    } catch (error) {
+    } catch {
       showToast('Failed to update favorites', 'error');
     }
   };

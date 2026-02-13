@@ -275,7 +275,7 @@ const UV_SearchResults: React.FC = () => {
       } else {
         await addFavorite(propertyId);
       }
-    } catch (error) {
+    } catch {
       // Error handled in store
     }
   };

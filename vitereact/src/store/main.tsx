@@ -528,14 +528,11 @@ export const useAppStore = create<AppState>()(
         }));
         
         try {
-          const response = await axios.post(
+          await axios.post(
             `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'}/api/auth/agent/register`,
             data,
             { headers: { 'Content-Type': 'application/json' } }
           );
-          
-          // Agent is returned but we don't need to use it since registration doesn't auto-login
-          response.data.agent;
           
           // Agent registration does NOT auto-login (pending approval)
           set((state) => ({
@@ -746,7 +743,7 @@ export const useAppStore = create<AppState>()(
             }));
           }
           
-        } catch (error) {
+        } catch {
           // Token invalid, clear auth state
           set(() => ({
             authentication_state: {
@@ -1279,7 +1276,7 @@ export const useAppStore = create<AppState>()(
         }));
       },
       
-      open_modal: (modal_name: string, _data?: any) => {
+      open_modal: (modal_name: string) => {
         set((state) => ({
           ui_state: {
             ...state.ui_state,
