@@ -77,10 +77,7 @@ const uploadDocumentAPI = async (formData: FormData, token: string | null) => {
     `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000'}/api/upload/document`,
     formData,
     { 
-      headers,
-      onUploadProgress: (progressEvent) => {
-        // Progress tracking handled in component
-      }
+      headers
     }
   );
   
@@ -251,14 +248,15 @@ const UV_Contact: React.FC = () => {
   // ========== HANDLERS ==========
   
   const handleInputChange = (field: keyof ContactFormState, value: string) => {
-    setContactForm(prev => ({
-      ...prev,
-      [field]: value,
-      validation_errors: {
-        ...prev.validation_errors,
-        [field]: undefined, // Clear error when user types
-      },
-    }));
+    setContactForm(prev => {
+      const newErrors = { ...prev.validation_errors };
+      delete newErrors[field]; // Remove error when user types
+      return {
+        ...prev,
+        [field]: value,
+        validation_errors: newErrors,
+      };
+    });
   };
   
   const handleCategoryChange = (categoryId: string) => {

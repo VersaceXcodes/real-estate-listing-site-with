@@ -6,7 +6,6 @@ import { useAppStore } from '@/store/main';
 import { 
   Home, 
   Building2, 
-  DollarSign, 
   Bed, 
   Bath, 
   Maximize, 
@@ -238,7 +237,7 @@ const UV_AgentListings: React.FC = () => {
   
   // ========== FILTER HANDLERS ==========
   
-  const updateURLParams = (updates: Partial<ActiveFilters & { sort: string }>) => {
+  const updateURLParams = (updates: Partial<{status: string[] | string, property_type: string[] | string, listing_type: string | null, search_query: string, search: string, sort: string}>) => {
     const newParams = new URLSearchParams(searchParams);
     
     Object.entries(updates).forEach(([key, value]) => {

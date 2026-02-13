@@ -65,7 +65,6 @@ const UV_AdminAgentApprovals: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState<'pending' | 'approved' | 'rejected'>(
     urlStatus as 'pending' | 'approved' | 'rejected'
   );
-  const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
   const [approvalModal, setApprovalModal] = useState({
     is_open: false,
     agent_id: null as string | null,
@@ -126,8 +125,7 @@ const UV_AdminAgentApprovals: React.FC = () => {
       );
       return response.data as ApprovalResponse;
     },
-    onSuccess: (data, variables) => {
-      // Invalidate queries to refresh list
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin', 'agents'] });
       
       // Close modal
