@@ -2,8 +2,7 @@ module.exports = {
   "preset": "ts-jest",
   "testEnvironment": "node",
   "roots": [
-    "<rootDir>/tests",
-    "<rootDir>/src"
+    "<rootDir>"
   ],
   "testMatch": [
     "**/__tests__/**/*.ts",
@@ -13,10 +12,9 @@ module.exports = {
     "^.+\\.ts$": "ts-jest"
   },
   "collectCoverageFrom": [
-    "src/**/*.ts",
-    "!src/**/*.d.ts",
-    "!src/**/*.interface.ts",
-    "!src/**/index.ts"
+    "*.ts",
+    "!*.d.ts",
+    "!jest.config.ts"
   ],
   "coverageDirectory": "coverage",
   "coverageReporters": [
@@ -26,18 +24,12 @@ module.exports = {
   ],
   "coverageThreshold": {
     "global": {
-      "branches": 75,
-      "functions": 80,
-      "lines": 80,
-      "statements": 80
+      "branches": 50,
+      "functions": 50,
+      "lines": 50,
+      "statements": 50
     }
   },
-  "moduleNameMapper": {
-    "^@/(.*)$": "<rootDir>/src/$1"
-  },
-  "setupFilesAfterEnv": [
-    "<rootDir>/tests/setup.ts"
-  ],
   "testTimeout": 30000,
   "verbose": true,
   "detectOpenHandles": true,

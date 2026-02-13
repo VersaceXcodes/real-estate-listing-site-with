@@ -33,6 +33,7 @@ import {
   updateOpenHouseInputSchema,
   createOpenHouseRsvpInputSchema
 } from './schema.js';
+import { ErrorResponse, UserJwtPayload, AgentJwtPayload, AdminJwtPayload } from './types.js';
 
 dotenv.config();
 
@@ -69,8 +70,8 @@ app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 app.use(morgan('dev'));
 
-function createErrorResponse(message, error, errorCode) {
-  const response = {
+function createErrorResponse(message: string, error: any, errorCode?: string): ErrorResponse {
+  const response: ErrorResponse = {
     success: false,
     message,
     error_code: errorCode || 'INTERNAL_ERROR',
@@ -95,9 +96,9 @@ const authenticateToken = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, JWT_SECRET) as UserJwtPayload | AgentJwtPayload | AdminJwtPayload;
     
-    if (decoded.user_id) {
+    if ('user_id' in decoded && decoded.user_id) {
       const result = await pool.query(
         'SELECT user_id, email, full_name, email_verified FROM users WHERE user_id = $1',
         [decoded.user_id]
@@ -107,7 +108,7 @@ const authenticateToken = async (req, res, next) => {
       }
       req.user = result.rows[0];
       req.userType = 'user';
-    } else if (decoded.agent_id) {
+    } else if ('agent_id' in decoded && decoded.agent_id) {
       const result = await pool.query(
         'SELECT agent_id, email, full_name, approved, account_status FROM agents WHERE agent_id = $1',
         [decoded.agent_id]
@@ -117,7 +118,7 @@ const authenticateToken = async (req, res, next) => {
       }
       req.agent = result.rows[0];
       req.userType = 'agent';
-    } else if (decoded.admin_id) {
+    } else if ('admin_id' in decoded && decoded.admin_id) {
       const result = await pool.query(
         'SELECT admin_id, email, full_name, role FROM admins WHERE admin_id = $1',
         [decoded.admin_id]
@@ -195,44 +196,70 @@ app.post('/api/auth/login', async (req, res) => {
   try {
     const validated = loginInputSchema.parse(req.body);
     
-    const result = await pool.query(
+    // First try to find in users table
+    const userResult = await pool.query(
       'SELECT * FROM users WHERE email = $1 AND password_hash = $2',
       [validated.email.toLowerCase(), validated.password]
     );
 
-    if (result.rows.length === 0) {
-      return res.status(401).json({
-        success: false,
-        token: null,
-        user: null,
+    if (userResult.rows.length > 0) {
+      const user = userResult.rows[0];
+      const token = jwt.sign({ user_id: user.user_id }, JWT_SECRET, { expiresIn: '7d' });
+
+      const now = new Date().toISOString();
+      await pool.query(
+        `UPDATE users SET updated_at = $1 WHERE user_id = $2`,
+        [now, user.user_id]
+      );
+
+      delete user.password_hash;
+      delete user.email_verification_token;
+      delete user.password_reset_token;
+      delete user.password_reset_expires;
+
+      return res.json({
+        success: true,
+        token,
+        user,
         agent: null,
-        error: {
-          code: 'INVALID_CREDENTIALS',
-          message: 'Invalid email or password'
-        }
+        admin: null,
+        error: null
       });
     }
 
-    const user = result.rows[0];
-    const token = jwt.sign({ user_id: user.user_id }, JWT_SECRET, { expiresIn: '7d' });
-
-    const now = new Date().toISOString();
-    await pool.query(
-      `UPDATE users SET updated_at = $1 WHERE user_id = $2`,
-      [now, user.user_id]
+    // If not found in users, try admins table
+    const adminResult = await pool.query(
+      'SELECT * FROM admins WHERE email = $1 AND password_hash = $2',
+      [validated.email.toLowerCase(), validated.password]
     );
 
-    delete user.password_hash;
-    delete user.email_verification_token;
-    delete user.password_reset_token;
-    delete user.password_reset_expires;
+    if (adminResult.rows.length > 0) {
+      const admin = adminResult.rows[0];
+      const token = jwt.sign({ admin_id: admin.admin_id }, JWT_SECRET, { expiresIn: '30d' });
 
-    res.json({
-      success: true,
-      token,
-      user,
+      delete admin.password_hash;
+
+      return res.json({
+        success: true,
+        token,
+        user: null,
+        agent: null,
+        admin,
+        error: null
+      });
+    }
+
+    // Not found in any table
+    return res.status(401).json({
+      success: false,
+      token: null,
+      user: null,
       agent: null,
-      error: null
+      admin: null,
+      error: {
+        code: 'INVALID_CREDENTIALS',
+        message: 'Invalid email or password'
+      }
     });
   } catch (error) {
     res.status(500).json(createErrorResponse('Internal server error', error, 'INTERNAL_SERVER_ERROR'));
@@ -352,6 +379,43 @@ app.post('/api/auth/agent/login', async (req, res) => {
       token,
       user: null,
       agent,
+      error: null
+    });
+  } catch (error) {
+    res.status(500).json(createErrorResponse('Internal server error', error, 'INTERNAL_SERVER_ERROR'));
+  }
+});
+
+app.post('/api/auth/admin/login', async (req, res) => {
+  try {
+    const validated = loginInputSchema.parse(req.body);
+    
+    const result = await pool.query(
+      'SELECT * FROM admins WHERE email = $1 AND password_hash = $2',
+      [validated.email.toLowerCase(), validated.password]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({
+        success: false,
+        token: null,
+        user: null,
+        admin: null,
+        error: { code: 'INVALID_CREDENTIALS', message: 'Invalid email or password' }
+      });
+    }
+
+    const admin = result.rows[0];
+    const token = jwt.sign({ admin_id: admin.admin_id }, JWT_SECRET, { expiresIn: '30d' });
+
+    delete admin.password_hash;
+
+    res.json({
+      success: true,
+      token,
+      user: null,
+      agent: null,
+      admin,
       error: null
     });
   } catch (error) {
@@ -650,15 +714,15 @@ app.get('/api/properties', async (req, res) => {
       paramCount++;
     }
 
-    if (validated.bedrooms !== undefined) {
+    if (validated.min_bedrooms !== undefined) {
       conditions.push(`p.bedrooms >= $${paramCount}`);
-      values.push(validated.bedrooms);
+      values.push(validated.min_bedrooms);
       paramCount++;
     }
 
-    if (validated.bathrooms !== undefined) {
+    if (validated.min_bathrooms !== undefined) {
       conditions.push(`p.bathrooms >= $${paramCount}`);
-      values.push(validated.bathrooms);
+      values.push(validated.min_bathrooms);
       paramCount++;
     }
 
@@ -904,6 +968,6 @@ app.get('*', (req, res) => {
 
 export { app, pool };
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(Number(PORT), '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });

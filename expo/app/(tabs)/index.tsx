@@ -4,8 +4,13 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'expo-router';
 
 export default function HomeScreen() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, admin, isAuthenticated, userType, logout } = useAuth();
   const router = useRouter();
+  
+  // Get display info based on user type
+  const displayName = user?.name || admin?.full_name || 'User';
+  const displayEmail = user?.email || admin?.email || '';
+  const displayRole = user?.role || admin?.role || userType || 'unknown';
 
   const handleLogout = () => {
     Alert.alert('Logout', 'Are you sure you want to logout?', [
@@ -26,9 +31,9 @@ export default function HomeScreen() {
       <View style={styles.content}>
         {isAuthenticated ? (
           <>
-            <Text style={styles.title}>Welcome, {user?.name}!</Text>
-            <Text style={styles.subtitle}>{user?.email}</Text>
-            <Text style={styles.role}>Role: {user?.role}</Text>
+            <Text style={styles.title}>Welcome, {displayName}!</Text>
+            <Text style={styles.subtitle}>{displayEmail}</Text>
+            <Text style={styles.role}>Role: {displayRole}</Text>
             
             <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
               <Text style={styles.logoutButtonText}>Logout</Text>

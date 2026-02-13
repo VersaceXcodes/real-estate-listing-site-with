@@ -1,0 +1,60 @@
+# Claude Progress Log
+
+## Session: 2026-02-13
+
+### Completed Tasks
+
+#### 1. Fixed Admin Login Issue ✅
+**Problem**: User couldn't login with admin@example.com and admin123
+
+**Root Cause**: 
+- The database had admin user with different email (admin@realestate.com)
+- The `/api/auth/login` endpoint only checked the `users` table, not the `admins` table
+
+**Solution Implemented**:
+1. Added admin user with credentials admin@example.com / admin123 to the database
+2. Created new `/api/auth/admin/login` endpoint specifically for admin authentication
+3. Updated the main `/api/auth/login` endpoint to check BOTH `users` and `admins` tables
+4. Updated `AuthContext` to handle admin authentication:
+   - Added `admin` state alongside `user` state
+   - Added `userType` to track whether logged in as user/admin/agent
+   - Updated login flow to save admin data when admin logs in
+5. Created `authStorage.ts` abstraction to handle storage on both web (localStorage) and native (SecureStore)
+6. Updated home screen to display admin information correctly
+
+**Testing Results**:
+- ✅ Admin can successfully login with admin@example.com / admin123
+- ✅ Admin dashboard displays correctly: "Welcome, Admin User!"
+- ✅ Email and role are displayed: admin@example.com, Role: admin
+- ✅ Authentication persists across page reloads (stored in localStorage on web)
+- ✅ Screenshot captured showing successful admin login
+
+**Files Modified**:
+- `/app/backend/server.ts` - Updated login endpoints
+- `/app/expo/contexts/AuthContext.tsx` - Added admin support
+- `/app/expo/services/authStorage.ts` - Created storage abstraction for web/native
+- `/app/expo/app/(tabs)/index.tsx` - Updated to display admin info
+
+### Next Steps
+- Implement proper logout functionality that works on web (needs window.confirm instead of Alert.alert)
+- Continue with feature implementation from feature_list.json
+- Test agent login functionality
+
+### Test Credentials (Verified Working)
+Admin:
+- Email: admin@example.com
+- Password: admin123
+- Role: admin
+- Status: ✅ LOGIN WORKING
+
+Regular User:
+- Email: user@example.com
+- Password: password123
+- Role: user
+- Status: Not tested yet
+
+### Technical Notes
+- Backend server running on port 3000
+- Expo web running on port 5173
+- Database: PostgreSQL on Neon
+- Storage: localStorage (web) / SecureStore (native)
