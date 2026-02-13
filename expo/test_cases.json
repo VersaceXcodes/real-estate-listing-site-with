@@ -1,0 +1,61 @@
+{
+  "testCases": [
+    {
+      "id": "app-renders",
+      "name": "App Renders Successfully",
+      "category": "functionality",
+      "priority": "high",
+      "description": "Verify the React Native Expo app renders without errors",
+      "steps": [
+        "Open the application",
+        "Verify the home screen loads",
+        "Check that navigation works between tabs",
+        "Verify no console errors appear"
+      ],
+      "expectedOutcome": "Application renders successfully without errors"
+    },
+    {
+      "id": "auth-login",
+      "name": "User Login Test",
+      "category": "authentication",
+      "priority": "high",
+      "description": "Test user authentication login flow",
+      "steps": [
+        "Navigate to login screen",
+        "Enter valid credentials",
+        "Tap login button",
+        "Verify successful authentication",
+        "Check user is redirected to main screen"
+      ],
+      "expectedOutcome": "User successfully logs in and is authenticated"
+    },
+    {
+      "id": "auth-register",
+      "name": "User Registration Test",
+      "category": "authentication",
+      "priority": "high",
+      "description": "Test user registration flow",
+      "steps": [
+        "Navigate to registration screen",
+        "Fill in registration form",
+        "Submit registration",
+        "Verify account creation",
+        "Check user can login with new credentials"
+      ],
+      "expectedOutcome": "User successfully registers and can access their account"
+    },
+    {
+      "id": "api-health",
+      "name": "Backend API Health Check",
+      "category": "api",
+      "priority": "high",
+      "description": "Verify backend API is responsive",
+      "steps": [
+        "Test health endpoint: GET /api/health",
+        "Verify response status is 200",
+        "Check response contains expected data"
+      ],
+      "expectedOutcome": "Backend API responds successfully to health check"
+    }
+  ]
+}

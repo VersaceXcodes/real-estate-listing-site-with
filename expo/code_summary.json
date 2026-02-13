@@ -1,0 +1,32 @@
+{
+  "tech_stack": ["React Native", "Expo", "TypeScript", "Node.js", "Express"],
+  "features": [
+    {
+      "name": "User Authentication",
+      "description": "Authentication system with registration, login, logout, and JWT token verification",
+      "files": ["backend/server.ts", "contexts/AuthContext.tsx"]
+    }
+  ],
+  "database_tables": ["users"],
+  "api_endpoints": [
+    "/api/auth/register",
+    "/api/auth/login",
+    "/api/auth/logout",
+    "/api/auth/verify",
+    "/api/users/:user_id",
+    "/api/health"
+  ],
+  "frontend_structure": {
+    "framework": "Expo Router",
+    "navigation": "Tab-based with (tabs) directory",
+    "components": ["ThemedText", "ThemedView"],
+    "styling": "StyleSheet with theme support",
+    "current_state": "Generic placeholder - AI agent will build custom features"
+  },
+  "backend_features": {
+    "authentication": "JWT-based authentication",
+    "database": "PostgreSQL",
+    "validation": "Zod schemas for input validation",
+    "error_handling": "Comprehensive error responses"
+  }
+}

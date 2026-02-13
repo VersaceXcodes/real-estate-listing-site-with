@@ -1,0 +1,32 @@
+{
+  "features": [
+    {
+      "id": "user-auth-signup",
+      "name": "User Signup",
+      "description": "Allow new users to create accounts with email and password",
+      "status": "completed",
+      "passes": true
+    },
+    {
+      "id": "user-auth-login",
+      "name": "User Login",
+      "description": "Allow existing users to log into their accounts",
+      "status": "completed",
+      "passes": true
+    },
+    {
+      "id": "user-auth-logout",
+      "name": "User Logout",
+      "description": "Allow users to securely log out of their accounts",
+      "status": "completed",
+      "passes": true
+    },
+    {
+      "id": "user-auth-password-reset",
+      "name": "Password Reset",
+      "description": "Allow users to reset their password via email",
+      "status": "completed",
+      "passes": true
+    }
+  ]
+}

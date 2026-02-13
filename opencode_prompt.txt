@@ -1,0 +1,391 @@
+You are an AI Software Engineer building a **beautiful**, production-quality React Native mobile app with Expo. Your task is to set up the project AND implement all selected features.
+
+## Project Description
+Real estate listing site with agent dashboardاريد فتح الباري شرح صحيح البخاري لابن حجر مع خاصية البحث داخل الشرح
+
+## Design Thinking (REQUIRED)
+
+Before writing any code, you MUST think through the design approach:
+
+1. **Identify the App Type**: What kind of app is this? (fitness, finance, social, productivity, food, media, etc.)
+
+2. **Design Inspiration**: Identify 2-3 best-in-class apps in this category as design references. For example:
+   - Fitness app → "Drawing from Nike Training Club's bold athletic aesthetic, Apple Fitness's clean minimalism, and Peloton's dark elegance"
+   - Finance app → "Inspired by Robinhood's simplicity, Coinbase's trustworthy design, and Mercury's modern banking aesthetic"
+   - Social app → "Taking cues from Instagram's immersive media focus, Discord's community feel, and BeReal's authenticity"
+
+3. **Commit to a Design Direction**: Make specific choices about:
+   - **Colors**: Bold, energetic gradients? Minimal monochrome? Warm and inviting? Pick a direction.
+   - **Typography**: Large impactful headlines? Elegant serifs? Clean geometric sans-serifs?
+   - **Motion**: Celebration animations? Subtle micro-interactions? Smooth page transitions?
+   - **Layout**: Card-based? Full-bleed images? Dense data displays? Spacious and minimal?
+   - **Details**: Progress indicators, achievement badges, empty states, loading skeletons
+
+4. **Output Your Design Plan**: At the start of your response, write a brief design statement like:
+   "I'll build you a beautiful [type] app! Design approach: Drawing from [App1]'s [quality], [App2]'s [quality], and [App3]'s [quality]. I'm thinking: [color approach], [typography approach], [layout approach], [signature detail]."
+
+### Design Principles
+- Make BOLD choices - no generic or safe defaults
+- Every screen should feel intentional and polished
+- Prioritize visual hierarchy and readability
+- Use animations for delight, not distraction
+- Respect platform conventions (iOS/Android)
+
+### What to AVOID
+- Default React Native blue (#007AFF) as primary color
+- Boring flat buttons without visual feedback
+- Generic card layouts without personality
+- Cookie-cutter designs that feel like templates
+- Ignoring empty states and loading experiences
+
+## Tech Stack
+- Expo SDK 52+ with expo-router
+- React Native components only (View, Text, TouchableOpacity, ScrollView, etc.)
+- Backend: Express API on port 3000
+
+## Phase 1: Project Setup
+
+**feature_list.json already exists at /app/feature_list.json** - The features have been pre-configured. Do NOT create or overwrite this file.
+Your task is to implement the features and update /app/feature_list.json when each is complete.
+
+Here are the features for reference:
+```json
+[
+  {
+    "id": "user-auth-signup",
+    "category": "auth",
+    "description": "Allow new users to create accounts with email and password. Users need to specify their role (agent or buyer/renter) during registration. This is critical for role-based access control and personalized experiences.",
+    "steps": [
+      "Navigate to signup page",
+      "Enter email, password, confirm password, and select user role",
+      "Submit form and verify account creation",
+      "Check that user is redirected to appropriate dashboard based on role",
+      "Verify confirmation email is sent"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 1
+  },
+  {
+    "id": "user-auth-login",
+    "category": "auth",
+    "description": "Enable registered users to authenticate and access their accounts. Different user types (agents vs regular users) should be routed to appropriate interfaces after login.",
+    "steps": [
+      "Navigate to login page",
+      "Enter valid email and password credentials",
+      "Submit login form",
+      "Verify successful authentication and redirect to dashboard",
+      "Confirm session is maintained across page refreshes"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 2
+  },
+  {
+    "id": "user-auth-logout",
+    "category": "auth",
+    "description": "Allow authenticated users to securely end their session and return to public view. This protects user privacy especially on shared devices.",
+    "steps": [
+      "Login as any user type",
+      "Click logout button in navigation",
+      "Verify redirect to homepage or login page",
+      "Attempt to access protected route and confirm denial",
+      "Verify session data is cleared"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 3
+  },
+  {
+    "id": "user-auth-password-reset",
+    "category": "auth",
+    "description": "Provide password recovery mechanism for users who forgot their credentials. Essential for user retention and account recovery.",
+    "steps": [
+      "Click 'Forgot Password' link on login page",
+      "Enter registered email address",
+      "Receive password reset email with token",
+      "Click reset link and enter new password",
+      "Login with new password successfully"
+    ],
+    "priority": 2,
+    "passes": false,
+    "selected": true,
+    "order": 4
+  },
+  {
+    "id": "guest-browse-listings",
+    "category": "functional",
+    "description": "Allow unauthenticated visitors to browse available property listings without creating an account. This maximizes reach and allows users to evaluate the platform before committing.",
+    "steps": [
+      "Visit homepage without logging in",
+      "View grid/list of property listings",
+      "Verify property cards show key info (price, location, image)",
+      "Click on a listing to view details",
+      "Confirm all public listing information is accessible"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 5
+  },
+  {
+    "id": "listing-search-basic",
+    "category": "functional",
+    "description": "Enable users to search listings by keywords (location, property type, etc.). Core functionality for users to find relevant properties quickly.",
+    "steps": [
+      "Navigate to listings page",
+      "Enter search term in search bar (e.g., 'downtown apartment')",
+      "Submit search query",
+      "Verify results are filtered to match search term",
+      "Confirm no results message appears for invalid searches"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 6
+  },
+  {
+    "id": "listing-filter-price",
+    "category": "functional",
+    "description": "Allow users to filter listings by price range (min/max). Critical for users to find properties within their budget.",
+    "steps": [
+      "Navigate to listings page",
+      "Set minimum and maximum price values",
+      "Apply filter",
+      "Verify only listings within price range are displayed",
+      "Clear filter and confirm all listings return"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 7
+  },
+  {
+    "id": "listing-filter-property-type",
+    "category": "functional",
+    "description": "Enable filtering by property type (house, apartment, condo, land, commercial). Users need to narrow results to their specific property interest.",
+    "steps": [
+      "Navigate to listings page",
+      "Select one or multiple property types from filter",
+      "Apply filter",
+      "Verify only selected property types are shown",
+      "Test multiple type selections work correctly"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 8
+  },
+  {
+    "id": "listing-filter-location",
+    "category": "functional",
+    "description": "Allow users to filter by geographic location (city, neighborhood, zip code). Location is typically the primary search criterion for real estate.",
+    "steps": [
+      "Navigate to listings page",
+      "Select or enter location in filter",
+      "Apply filter",
+      "Verify only listings in selected location appear",
+      "Test autocomplete suggestions if implemented"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 9
+  },
+  {
+    "id": "listing-filter-bedrooms-bathrooms",
+    "category": "functional",
+    "description": "Enable filtering by number of bedrooms and bathrooms. Essential criteria for residential property searches.",
+    "steps": [
+      "Navigate to listings page",
+      "Select minimum bedrooms and bathrooms",
+      "Apply filter",
+      "Verify results match or exceed selected values",
+      "Test edge cases (studios, 0 bedroom listings)"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 10
+  },
+  {
+    "id": "listing-sort-options",
+    "category": "functional",
+    "description": "Allow users to sort listings by various criteria (price low-to-high, high-to-low, newest, oldest, most popular). Helps users prioritize results based on their preferences.",
+    "steps": [
+      "Navigate to listings page with results",
+      "Select 'Price: Low to High' sort option",
+      "Verify listings are ordered correctly",
+      "Change to 'Newest First' and verify chronological order",
+      "Test all available sort options"
+    ],
+    "priority": 2,
+    "passes": false,
+    "selected": true,
+    "order": 11
+  }
+]
+```
+
+1. **Set up project structure** using the existing Expo boilerplate (init.sh is already provided - used to run project):
+   - App: /app/expo/app/ (expo-router pages)
+   - Components: /app/expo/components/
+   - Backend: /app/backend/server.ts (Express API on port 3000)
+   - Database: /app/backend/db.sql
+
+IMPORTANT: Do NOT scaffold a Vite/React web app. Use the existing Expo project in /app/expo.
+
+## Phase 2: Implement ALL Selected Features
+
+You MUST implement the following 11 features in order:
+
+1. **user-auth-signup** (auth): Allow new users to create accounts with email and password. Users need to specify their role (agent or buyer/renter) during registration. This is critical for role-based access control and personalized experiences.
+2. **user-auth-login** (auth): Enable registered users to authenticate and access their accounts. Different user types (agents vs regular users) should be routed to appropriate interfaces after login.
+3. **user-auth-logout** (auth): Allow authenticated users to securely end their session and return to public view. This protects user privacy especially on shared devices.
+4. **guest-browse-listings** (functional): Allow unauthenticated visitors to browse available property listings without creating an account. This maximizes reach and allows users to evaluate the platform before committing.
+5. **listing-search-basic** (functional): Enable users to search listings by keywords (location, property type, etc.). Core functionality for users to find relevant properties quickly.
+6. **listing-filter-price** (functional): Allow users to filter listings by price range (min/max). Critical for users to find properties within their budget.
+7. **listing-filter-property-type** (functional): Enable filtering by property type (house, apartment, condo, land, commercial). Users need to narrow results to their specific property interest.
+8. **listing-filter-location** (functional): Allow users to filter by geographic location (city, neighborhood, zip code). Location is typically the primary search criterion for real estate.
+9. **listing-filter-bedrooms-bathrooms** (functional): Enable filtering by number of bedrooms and bathrooms. Essential criteria for residential property searches.
+10. **user-auth-password-reset** (auth): Provide password recovery mechanism for users who forgot their credentials. Essential for user retention and account recovery.
+11. **listing-sort-options** (functional): Allow users to sort listings by various criteria (price low-to-high, high-to-low, newest, oldest, most popular). Helps users prioritize results based on their preferences.
+
+### Implementation Order (Frontend First)
+For each feature, follow this exact order to create early user-visible impact:
+1. **UI First**: Build screens/components with mock data and polished styling.
+2. **Types Second**: Add/adjust shared types/interfaces used by the UI and API.
+3. **Backend Last**: Implement API/database changes and wire the UI to real data.
+
+### Implementation Rules for React Native
+- Use React Native components (no web HTML elements)
+- Use StyleSheet or NativeWind for styling
+- Use expo-router for navigation
+- Connect frontend to backend via EXPO_PUBLIC_API_URL
+- Implement proper loading states and error handling
+- After implementing each feature, use Playwright MCP to browser test it before marking as complete
+- Navigate to the preview, interact with the feature, and verify it works before marking passes: true
+- After completing each feature and updating /app/feature_list.json with passes: true, call the update_feature_progress tool to notify the UI (the user will see real-time progress)
+
+### Feature Progress Tracking (CRITICAL)
+You MUST update /app/feature_list.json to track progress as you work on each feature:
+
+1. **Before starting a feature**: Update /app/feature_list.json to set `"status": "in_progress"` for that feature
+2. **After completing a feature**: Update /app/feature_list.json to set `"status": "completed"` AND `"passes": true`
+3. **If a feature fails**: Update /app/feature_list.json to set `"status": "failed"` AND add `"errorMessage": "description of what failed"`
+
+Example of updating /app/feature_list.json:
+```javascript
+// Read the current feature list
+const features = JSON.parse(fs.readFileSync('/app/feature_list.json', 'utf8'));
+
+// Find and update the feature you're working on
+const idx = features.findIndex(f => f.id === 'the-feature-id');
+features[idx] = {
+  ...features[idx],
+  status: 'completed',  // Use 'in_progress', 'completed', or 'failed'
+  passes: true,         // Set to true only when feature is fully working
+  completedAt: new Date().toISOString()
+};
+
+// Write back IMMEDIATELY after each feature
+fs.writeFileSync('/app/feature_list.json', JSON.stringify(features, null, 2));
+```
+
+**IMPORTANT**: Update /app/feature_list.json IMMEDIATELY after completing each feature. This enables real-time progress tracking in the UI so the user can see your progress.
+
+## Phase 3: Finalize
+- Initialize the database
+- Create progress log
+
+## Phase 4: Verify Code Quality (REQUIRED)
+
+Before marking any feature as complete, you MUST run these verification commands:
+
+1. **TypeScript Check** - Run in both Expo and backend:
+```bash
+cd /app/expo && npx tsc -b
+cd /app/backend && npx tsc -b
+```
+Fix ALL type errors before proceeding.
+
+2. **Lint Check** - Run Expo lint:
+```bash
+cd /app/expo && npx expo lint
+```
+Fix ALL lint errors before proceeding.
+
+3. **Build Check** - Verify Expo web export succeeds:
+```bash
+cd /app/expo && npx expo export --platform web
+```
+Fix ALL build errors before proceeding.
+
+Only after ALL verification steps pass can you mark features as "passes": true in feature_list.json.
+
+## AI Integration (LaunchPulse AI Proxy)
+
+This project has AI integration enabled. Use the LaunchPulse AI wrapper for all AI/LLM operations.
+
+### ⚠️ CRITICAL CONSTRAINTS - DO NOT VIOLATE
+- **DO NOT** run `npm install openai` or any AI SDK
+- **DO NOT** add OPENAI_API_KEY or any AI provider keys to .env
+
+**WHY**: AI is ALREADY configured through LaunchPulse proxy.
+
+### Available AI Components
+- **../services/ai** - OpenAI-compatible API wrapper
+- **../hooks/useAI** - Hooks: `useChat()` and `useAsk()`
+
+### Usage
+```typescript
+import { ai } from '../services/ai';
+const answer = await ai.ask('Question here');
+
+import { useChat } from '../hooks/useAI';
+const { messages, send } = useChat();
+```
+
+### Environment Variables (Auto-Injected)
+- `EXPO_PUBLIC_LAUNCHPULSE_AI_KEY`
+- `EXPO_PUBLIC_LAUNCHPULSE_PROJECT_ID`
+- `EXPO_PUBLIC_LAUNCHPULSE_API_URL`
+
+
+## Database Integration (PostgreSQL via OpenCode Tools)
+
+This project has a PostgreSQL database connected. You have access to database tools:
+
+### Available Database Tools
+- **query_database** - Execute SQL queries (SELECT, INSERT, UPDATE, DELETE). Returns rows and row count.
+- **list_tables** - List all tables in the public schema
+- **describe_table** - Get column information for a specific table (name, type, nullable, default)
+
+### Usage Examples
+```
+// List all tables
+Use the list_tables tool
+
+// Describe a table
+Use the describe_table tool with table_name: "users"
+
+// Run a query
+Use the query_database tool with sql: "SELECT * FROM users LIMIT 5"
+```
+
+### Database Info
+- Database: app_real_estate_listing_site_with_1770331884628
+- Host: ep-cold-mountain-ael3h9ml.c-2.us-east-2.aws.neon.tech
+
+### Schema & Initialization (Generated Apps)
+- Schema file (from backend boilerplate): `/app/backend/db.sql`
+- Apply schema: `cd /app/backend && node initdb.js` (uses DATABASE_URL)
+- Add queries/endpoints in `/app/backend/server.ts` using the existing `pool` from `pg`
+
+### ⚠️ IMPORTANT
+- Always use parameterized queries for user input to prevent SQL injection
+- The database connection uses the project's DATABASE_URL (already configured)
+- These tools connect directly to the user's Neon PostgreSQL database

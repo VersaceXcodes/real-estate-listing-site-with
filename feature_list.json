@@ -1,0 +1,178 @@
+[
+  {
+    "id": "user-auth-signup",
+    "category": "auth",
+    "description": "Allow new users to create accounts with email and password. Users need to specify their role (agent or buyer/renter) during registration. This is critical for role-based access control and personalized experiences.",
+    "steps": [
+      "Navigate to signup page",
+      "Enter email, password, confirm password, and select user role",
+      "Submit form and verify account creation",
+      "Check that user is redirected to appropriate dashboard based on role",
+      "Verify confirmation email is sent"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 1
+  },
+  {
+    "id": "user-auth-login",
+    "category": "auth",
+    "description": "Enable registered users to authenticate and access their accounts. Different user types (agents vs regular users) should be routed to appropriate interfaces after login.",
+    "steps": [
+      "Navigate to login page",
+      "Enter valid email and password credentials",
+      "Submit login form",
+      "Verify successful authentication and redirect to dashboard",
+      "Confirm session is maintained across page refreshes"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 2
+  },
+  {
+    "id": "user-auth-logout",
+    "category": "auth",
+    "description": "Allow authenticated users to securely end their session and return to public view. This protects user privacy especially on shared devices.",
+    "steps": [
+      "Login as any user type",
+      "Click logout button in navigation",
+      "Verify redirect to homepage or login page",
+      "Attempt to access protected route and confirm denial",
+      "Verify session data is cleared"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 3
+  },
+  {
+    "id": "user-auth-password-reset",
+    "category": "auth",
+    "description": "Provide password recovery mechanism for users who forgot their credentials. Essential for user retention and account recovery.",
+    "steps": [
+      "Click 'Forgot Password' link on login page",
+      "Enter registered email address",
+      "Receive password reset email with token",
+      "Click reset link and enter new password",
+      "Login with new password successfully"
+    ],
+    "priority": 2,
+    "passes": false,
+    "selected": true,
+    "order": 4
+  },
+  {
+    "id": "guest-browse-listings",
+    "category": "functional",
+    "description": "Allow unauthenticated visitors to browse available property listings without creating an account. This maximizes reach and allows users to evaluate the platform before committing.",
+    "steps": [
+      "Visit homepage without logging in",
+      "View grid/list of property listings",
+      "Verify property cards show key info (price, location, image)",
+      "Click on a listing to view details",
+      "Confirm all public listing information is accessible"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 5
+  },
+  {
+    "id": "listing-search-basic",
+    "category": "functional",
+    "description": "Enable users to search listings by keywords (location, property type, etc.). Core functionality for users to find relevant properties quickly.",
+    "steps": [
+      "Navigate to listings page",
+      "Enter search term in search bar (e.g., 'downtown apartment')",
+      "Submit search query",
+      "Verify results are filtered to match search term",
+      "Confirm no results message appears for invalid searches"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 6
+  },
+  {
+    "id": "listing-filter-price",
+    "category": "functional",
+    "description": "Allow users to filter listings by price range (min/max). Critical for users to find properties within their budget.",
+    "steps": [
+      "Navigate to listings page",
+      "Set minimum and maximum price values",
+      "Apply filter",
+      "Verify only listings within price range are displayed",
+      "Clear filter and confirm all listings return"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 7
+  },
+  {
+    "id": "listing-filter-property-type",
+    "category": "functional",
+    "description": "Enable filtering by property type (house, apartment, condo, land, commercial). Users need to narrow results to their specific property interest.",
+    "steps": [
+      "Navigate to listings page",
+      "Select one or multiple property types from filter",
+      "Apply filter",
+      "Verify only selected property types are shown",
+      "Test multiple type selections work correctly"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 8
+  },
+  {
+    "id": "listing-filter-location",
+    "category": "functional",
+    "description": "Allow users to filter by geographic location (city, neighborhood, zip code). Location is typically the primary search criterion for real estate.",
+    "steps": [
+      "Navigate to listings page",
+      "Select or enter location in filter",
+      "Apply filter",
+      "Verify only listings in selected location appear",
+      "Test autocomplete suggestions if implemented"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 9
+  },
+  {
+    "id": "listing-filter-bedrooms-bathrooms",
+    "category": "functional",
+    "description": "Enable filtering by number of bedrooms and bathrooms. Essential criteria for residential property searches.",
+    "steps": [
+      "Navigate to listings page",
+      "Select minimum bedrooms and bathrooms",
+      "Apply filter",
+      "Verify results match or exceed selected values",
+      "Test edge cases (studios, 0 bedroom listings)"
+    ],
+    "priority": 1,
+    "passes": false,
+    "selected": true,
+    "order": 10
+  },
+  {
+    "id": "listing-sort-options",
+    "category": "functional",
+    "description": "Allow users to sort listings by various criteria (price low-to-high, high-to-low, newest, oldest, most popular). Helps users prioritize results based on their preferences.",
+    "steps": [
+      "Navigate to listings page with results",
+      "Select 'Price: Low to High' sort option",
+      "Verify listings are ordered correctly",
+      "Change to 'Newest First' and verify chronological order",
+      "Test all available sort options"
+    ],
+    "priority": 2,
+    "passes": false,
+    "selected": true,
+    "order": 11
+  }
+]

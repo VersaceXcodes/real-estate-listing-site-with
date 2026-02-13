@@ -1,0 +1,47 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "user_structure": {
+    "table_name": "users",
+    "role_field": "role",
+    "registration_endpoint": "/api/auth/register",
+    "login_endpoint": "/api/auth/login"
+  },
+  "total_users": 2,
+  "verified_users": 2,
+  "users": [
+    {
+      "email": "user@example.com",
+      "password": "password123",
+      "role": "user",
+      "name": "Test User",
+      "verified": true,
+      "user_id": "user_001"
+    },
+    {
+      "email": "admin@example.com",
+      "password": "admin123",
+      "role": "admin",
+      "name": "Admin User",
+      "verified": true,
+      "user_id": "user_002"
+    }
+  ],
+  "by_role": {
+    "admin": [
+      {
+        "email": "admin@example.com",
+        "password": "admin123",
+        "verified": true,
+        "user_id": "user_002"
+      }
+    ],
+    "user": [
+      {
+        "email": "user@example.com",
+        "password": "password123",
+        "verified": true,
+        "user_id": "user_001"
+      }
+    ]
+  }
+}
